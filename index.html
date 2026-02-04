@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Blog Panel</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+      body {
+        margin: 0;
+        display: flex;
+        background: #f6f6f6;
+      }
+
+      .sidebar {
+        width: 220px;
+        background: #fff;
+        border-right: 1px solid #ddd;
+        padding: 15px;
+      }
+      .sidebar button {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 10px;
+        background: #eee;
+        border: none;
+        cursor: pointer;
+      }
+
+      .content {
+        flex: 1;
+        padding: 20px;
+      }
+
+      .header {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+      .header input {
+        padding: 8px;
+        width: 200px;
+      }
+      .header button {
+        padding: 8px 15px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+      }
+      th,
+      td {
+        padding: 10px;
+        border-bottom: 1px solid #ddd;
+        text-align: left;
+      }
+      th {
+        background: #f0f0f0;
+      }
+      .delete {
+        cursor: pointer;
+        color: red;
+      }
+
+      .burger {
+        display: none;
+        font-size: 22px;
+        cursor: pointer;
+        margin-bottom: 15px;
+      }
+
+      @media (max-width: 768px) {
+        .sidebar {
+          display: none;
+          position: absolute;
+          left: 0;
+          top: 0;
+          height: 100vh;
+          z-index: 100;
+        }
+        .burger {
+          display: block;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="sidebar" id="sidebar">
+      <button>Add blogs</button>
+      <button>Blog Lists</button>
+      <button>Subscriptions</button>
+    </div>
+
+    <div class="content">
+      <div class="burger" onclick="toggleMenu()">☰</div>
+
+      <h2>Admin Panel</h2>
+
+      <div class="header">
+        <input id="author" placeholder="Author name" />
+        <input id="title" placeholder="Blog title" />
+        <button onclick="addBlog()">Add</button>
+        <input id="search" placeholder="Search..." oninput="searchBlog()" />
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>AUTHOR NAME</th>
+            <th>BLOG TITLE</th>
+            <th>DATE</th>
+            <th>ACTION</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+
+    <script>
+      function toggleMenu() {
+        const s = document.getElementById("sidebar");
+        s.style.display = s.style.display === "block" ? "none" : "block";
+      }
+
+      function addBlog() {
+        const author = document.getElementById("author").value;
+        const title = document.getElementById("title").value;
+        if (!author || !title) return;
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+    <td>${author}</td>
+    <td>${title}</td>
+    <td>${new Date().toLocaleDateString()}</td>
+    <td class="delete" onclick="this.parentElement.remove()">✕</td>
+  `;
+
+        document.getElementById("tableBody").appendChild(tr);
+        document.getElementById("author").value = "";
+        document.getElementById("title").value = "";
+      }
+
+      function searchBlog() {
+        const value = document.getElementById("search").value.toLowerCase();
+        const rows = document.querySelectorAll("#tableBody tr");
+
+        rows.forEach((row) => {
+          row.style.display = row.innerText.toLowerCase().includes(value)
+            ? ""
+            : "none";
+        });
+      }
+    </script>
+  </body>
+</html>
